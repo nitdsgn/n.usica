@@ -285,7 +285,7 @@
     catch { prompt("copie daqui:", texto); }
     clearTimeout(botao.t); botao.t = setTimeout(() => alvo.textContent = antes, 2000);
   }
-  $("copiar").onclick = e => copiar(location.href.replace(/[?]curadoria=?/, ""), e.currentTarget);
+  $("copiar").onclick = e => copiar(window.ENDERECO?.() || location.href.replace(/[?]curadoria=?/, ""), e.currentTarget);
   $("zerar").onclick = () => {
     vez++; rota = []; faixas = null; atual = -1; pousou = true; audio.pause(); audio.removeAttribute("src");
     $("tocando").hidden = true; $("como").hidden = false; destino = null; voo = null; chamada = null; sujo = true; $("placa").hidden = true;
