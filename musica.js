@@ -281,8 +281,10 @@
   }
   async function copiar(texto, botao) {
     const alvo = botao.querySelector("span") || botao, antes = botao.dataset.nome ||= alvo.textContent;
-    try { await navigator.clipboard.writeText(texto); alvo.textContent = "copiado"; }
-    catch { prompt("copie daqui:", texto); }
+    /* dentro de nitdsgn.com.br/musica alguns navegadores negam a área de transferência; a cópia por seleção ainda passa */
+    const porSelecao = () => { const c = document.createElement("textarea"); c.value = texto; c.readOnly = true; c.style.cssText = "position:fixed;top:0;opacity:0;font-size:16px"; document.body.append(c); c.select(); c.setSelectionRange(0, texto.length); let ok = false; try { ok = document.execCommand("copy"); } catch {} c.remove(); botao.focus({ preventScroll: true }); return ok; };
+    let ok = true; try { await navigator.clipboard.writeText(texto); } catch { ok = porSelecao(); }
+    if (ok) alvo.textContent = "copiado"; else prompt("copie daqui:", texto);
     clearTimeout(botao.t); botao.t = setTimeout(() => alvo.textContent = antes, 2000);
   }
   $("copiar").onclick = e => copiar(window.ENDERECO?.() || location.href.replace(/[?]curadoria=?/, ""), e.currentTarget);
