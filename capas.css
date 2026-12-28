@@ -1,0 +1,24 @@
+/* cartão de disco: a capa normal; no cursor, os links */
+.disco-novo { min-width: 0; }
+.quadro { position: relative; aspect-ratio: 1; margin-bottom: .7em; overflow: clip; background: #1d1d1d; }
+.quadro img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .2s ease; }
+.quadro.pronta img { opacity: 1; }
+.quadro .faixa { position: absolute; inset: auto 0 0; background: var(--sheikah); opacity: 0; transition: opacity .12s ease; }
+.quadro .links { display: flex; }
+.midia { position: relative; display: flex; justify-content: space-between; gap: .4em; padding: .75em .2em 0; color: var(--zonai); } .midia .quantas { color: #989898; font-variant-numeric: tabular-nums; }
+.nivel { position: absolute; inset: 0 0 auto; display: flex; gap: 2px; } .nivel i { flex: 1; height: 4px; background: #3f3f3f; } .nivel .sim { background: var(--korok); }
+.quadro .links a { flex: 1; padding: .55em .2em .5em; text-decoration: none; color: var(--korok); }
+.quadro .links a + a { text-align: right; }
+.quadro.cor .faixa, .quadro:focus-within .faixa { opacity: 1; }
+.quadro:not(.cor, :focus-within) .faixa { pointer-events: none; }
+.disco-novo h3 { font-size: 1em; font-weight: 500; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.disco-novo p { line-height: 1.45; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.disco-novo .resto { color: #989898; } .resto a { color: #6c6c6c; text-decoration: none; }
+.disco-novo .resto { display: flex; flex-wrap: wrap; gap: .25em .7em; }
+.resto .idioma { padding: 0 .4em; border: 1px solid #3f3f3f; }
+@media (hover: hover) and (pointer: fine) {
+  .quadro:hover .faixa { opacity: 1; pointer-events: auto; }
+  .quadro .links a:hover { color: var(--zonai); } .resto a:hover { color: var(--zonai); }
+}
+@media (hover: none) { .quadro .links a { padding-block: 13px; } }
+@media (prefers-reduced-motion: reduce) { .quadro img, .quadro .faixa { transition: none; } }

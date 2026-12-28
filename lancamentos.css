@@ -1,0 +1,39 @@
+[hidden] { display: none !important; }
+:root { --suave: #989898; --linha: #565656; --apagado: #6c6c6c; --lado: clamp(20px, 5.2vw, 104px); }
+body { font-size: 14px; line-height: 1.5; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+button:disabled { cursor: default; color: var(--linha); }
+:focus-visible { outline-width: 2px; }
+.px { width: 12px; height: 12px; }
+.alto { position: relative; height: 72px; padding: 0 var(--lado); display: flex; align-items: center; }
+.alto .menu-logo { position: absolute; left: 50%; width: 88px; transform: translateX(-50%); }
+main { padding: 40px var(--lado) 72px; }
+.cabeca { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; }
+.modos { display: flex; gap: 22px; font-size: inherit; font-weight: 400; } .modos > * { padding: 6px 0; color: var(--suave); border-bottom: 1px solid transparent; text-decoration: none; } .modos span { color: var(--korok); border-color: var(--korok); }
+.semana { display: flex; align-items: center; gap: 6px; margin-right: -14px; } .semana p { min-width: 15em; text-align: center; font-variant-numeric: tabular-nums; }
+.semana button { width: 40px; height: 40px; display: grid; place-items: center; color: var(--korok); } .semana button:disabled { color: var(--linha); }
+#antes .px { transform: rotate(90deg); } #depois .px { transform: rotate(-90deg); }
+.filtros { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin: 22px 0 26px; }
+.tipos { display: flex; gap: 26px; }
+.tipos button { padding: 7px 0; color: var(--suave); border-bottom: 1px solid transparent; white-space: nowrap; } .tipos span { margin-left: .5em; color: var(--apagado); font-variant-numeric: tabular-nums; }
+.tipos [aria-pressed=true] { color: var(--zonai); border-color: var(--zonai); } .tipos [aria-pressed=true] span { color: var(--suave); }
+.escolhas { display: flex; gap: 32px; }
+.pais { display: flex; align-items: center; gap: 14px; } .pais span { color: var(--suave); }
+.pais select { max-width: 18em; padding: 7px 0; border: 0; background: var(--sheikah); color: inherit; font: inherit; cursor: pointer; }
+.grade-novos { display: grid; grid-template-columns: repeat(auto-fill, minmax(clamp(150px, 13.2vw, 230px), 1fr)); gap: 34px 20px; outline: 0; }
+.mais { display: block; height: 40px; margin: 48px auto 0; padding: 0 20px; border: 1px solid var(--korok); color: var(--korok); font-weight: 500; }
+.nada { padding: 48px 0; color: var(--suave); } .rodape { margin-top: 64px; color: var(--apagado); }
+.juntar { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 20px; margin-bottom: 32px; padding: 16px 0; border-block: 1px solid #3f3f3f; }
+.juntar label { display: grid; gap: 6px; color: var(--suave); } .juntar input { width: 280px; max-width: 100%; padding: 8px 10px; border: 1px solid var(--linha); background: none; color: var(--zonai); font: inherit; }
+.juntar button { height: 40px; color: var(--korok); } .juntar p { color: var(--suave); } .juntar ul { flex-basis: 100%; display: grid; gap: 4px; } .juntar li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; } .juntar li select { background: var(--sheikah); color: inherit; font: inherit; border: 1px solid var(--linha); padding: 5px; }
+.tirar { padding: 4px 0; color: var(--suave); }
+@media (hover: hover) and (pointer: fine) { .modos a:hover, .tipos button:hover, .pais:hover select, .tirar:hover { color: var(--korok); } .mais:hover { background: var(--korok); color: var(--sheikah); } }
+@media (max-width: 720px) {
+  main { padding-top: 16px; } .alto { height: 60px; }   .cabeca { flex-direction: column; gap: 8px; } .semana { width: 100%; margin: 0; justify-content: space-between; } .semana button { width: 44px; height: 44px; } #antes { margin-left: -16px; } #depois { margin-right: -16px; }
+  .filtros { flex-direction: column; align-items: stretch; gap: 4px; margin: 8px 0 20px; }
+  .tipos { gap: 20px; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--lado) * -1); padding-inline: var(--lado); } .tipos button { padding: 12px 0; }
+  .escolhas { display: grid; gap: 0; } .pais { justify-content: space-between; } .pais select { padding: 12px 0; font-size: 16px; text-align: right; }
+  .grade-novos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 14px; }
+}
+@view-transition { navigation: auto; } /* o globo some e as capas entram, sem corte seco */
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }

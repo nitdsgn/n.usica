@@ -1,0 +1,145 @@
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#anuncio { top: 0; }
+[hidden] { display: none !important; }
+/* layout de nilton em 1920 x 1080: tudo sai de --u (13,4 px naquela tela) e do raio do globo, e encolhe junto.
+   neutros: escala da pedra sheikah no brandbook */
+:root {
+  --suave: #989898; --linha: #565656; --apagado: #6c6c6c;
+  --u: clamp(12px, min(.7vw, 1.24svh), 17px);
+  --raio-l: .216; --raio-a: .384; --meio: .47;
+  --raio: min(21.6vw, 38.4svh); --col: 16.6em;
+  --lado: calc((50vw - var(--raio) - var(--col)) * .69); --pe: 2.7vw;
+}
+body { font-size: var(--u); line-height: 1.5; scrollbar-color: var(--linha) var(--sheikah); }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+button:disabled { cursor: default; color: var(--apagado); }
+:focus-visible { outline-width: 2px; }
+.px { width: 12px; height: 12px; flex: none; }
+.nome { color: var(--suave); }
+
+.painel { position: relative; height: 100svh; min-height: 540px; }
+.menu-logo { position: absolute; z-index: 2; top: max(12px, 1.7svh); left: 50%; width: 6.6em; padding: 0; transform: translateX(-50%); }
+.busca, .lado { position: absolute; z-index: 1; width: var(--col); }
+.busca { left: var(--lado); top: 49.5%; transform: translateY(-50%); }
+.lado { right: var(--lado); top: 47%; transform: translateY(-50%); }
+.lado:has(.como:not([hidden])) { top: calc(49.5% - 13.4em); transform: none; }
+
+/* busca */
+.modos { display: flex; gap: 1.5em; margin-bottom: 1.3em; } .modos > * { padding: .4em 0; color: var(--suave); border-bottom: 1px solid transparent; text-decoration: none; }
+.modos [aria-pressed=true] { color: var(--korok); border-color: var(--korok); }
+.busca h1 { max-width: 13.5em; margin-bottom: 1.55em; font-size: 1.15em; line-height: 1.35; font-weight: 500; letter-spacing: -.005em; text-wrap: balance; }
+.linha-f { position: relative; display: flex; justify-content: space-between; gap: 1.2em; padding: .48em 0; }
+.valor { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.ligado .valor { color: var(--korok); font-weight: 500; }
+.linha-f select { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: none; color: transparent; font-size: 16px; appearance: none; cursor: pointer; }
+.linha-f:has(select:focus-visible) { outline: 2px solid var(--korok); outline-offset: 2px; } .linha-f select:focus-visible { outline: 0; }
+option, optgroup { background: #1d1d1d; color: var(--zonai); }
+@supports (appearance: base-select) {
+  .linha-f select, ::picker(select) { appearance: base-select; }
+  .linha-f select::picker-icon { display: none; }
+  ::picker(select) { width: calc(16.6 * var(--u) + 18px); max-height: min(380px, 56svh); margin: 2px 0 0 -9px; padding: 6px 0; border: 1px solid #3f3f3f; background: #1d1d1d; font-size: var(--u); line-height: 1.5; scrollbar-width: thin; scrollbar-color: var(--linha) #1d1d1d; }
+  option { display: flex; justify-content: space-between; gap: 12px; min-height: 0; padding: .3em 9px; background: none; cursor: pointer; }
+  option::checkmark { display: none; }
+  option span { color: var(--suave); font-variant-numeric: tabular-nums; }
+  option:checked { color: var(--korok); }
+  option:is(:hover, :focus-visible) { background: #303030; outline: 0; }
+  option:disabled, option:disabled span { color: var(--apagado); }
+  optgroup { padding-top: .6em; background: none; color: var(--suave); font-weight: 400; } optgroup option { color: var(--zonai); }
+}
+
+.regua { height: 2.4em; margin-top: .2em; display: flex; align-items: flex-end; cursor: ew-resize; touch-action: pan-y; }
+.regua i { flex: 1 1 0; height: 2px; transition: height .12s ease-out; pointer-events: none; }
+.regua i::before { content: ""; display: block; width: 1px; height: 100%; background: #829d11; }
+.regua .sim::before { width: 2px; background: var(--korok); } .regua .dedo::before { background: var(--zonai); }
+.decadas { display: flex; margin-top: .1em; }
+.decadas button { flex: 1 1 0; min-width: 0; padding: .25em 0; font-variant-numeric: tabular-nums; color: var(--suave); }
+.decadas [aria-pressed=true] { color: var(--korok); }
+
+.conta { display: flex; justify-content: space-between; gap: 1em; margin-top: 2em; font-variant-numeric: tabular-nums; color: var(--suave); }
+#limpar { color: var(--zonai); }
+.sortear, .outra { display: inline-flex; align-items: center; gap: .65em; height: 2.45em; margin-top: .9em; padding: 0 1.1em 0 1em; border: 1px solid var(--korok); color: var(--korok); font-weight: 500; transition: background-color .14s ease, color .14s ease; }
+.sortear .px, .outra .px { transition: transform .3s cubic-bezier(.16, 1, .3, 1); }
+.sortear:active .px, .outra:active .px { transform: rotate(90deg); }
+.sortear:disabled, .outra:disabled { border-color: var(--linha); color: var(--apagado); }
+
+/* globo: o canvas ocupa a tela toda, para o glitch poder vazar do círculo */
+.globo { position: absolute; inset: 0; overflow: clip; }
+.globo canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+#globo { touch-action: pan-y; } .perto #globo { touch-action: none; }
+#globo.pode { cursor: grab; } #globo.alvo { cursor: pointer; } #globo.pega { cursor: grabbing; }
+#riscos { pointer-events: none; }
+.placa { position: absolute; left: 0; top: 0; padding: .15em .5em; background: var(--sheikah); line-height: 1.35; white-space: pre; pointer-events: none; }
+.placa b { font-weight: 500; } .placa span { margin-left: .65em; color: var(--suave); font-variant-numeric: tabular-nums; }
+.placa.rubi b::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 6px; vertical-align: 1px; background: #d31c18; }
+.vistas { position: absolute; left: 50%; bottom: calc(6.5% - 1.2em); display: flex; gap: 1.5em; transform: translateX(-50%); }
+.vistas button { display: flex; align-items: center; gap: .5em; height: 2.4em; color: var(--suave); }
+.vistas [aria-pressed=true] { color: var(--zonai); } .vistas [aria-pressed=true] .px { color: var(--korok); }
+.zoom { position: absolute; left: calc(50% + var(--raio) * .76); top: calc(47% + var(--raio) * .76); display: flex; opacity: 0; transition: opacity .16s ease; }
+.zoom.sobre, .zoom:focus-within { opacity: 1; }
+.zoom button { width: 2.4em; height: 2.4em; display: grid; place-items: center; } .zoom button:disabled { color: var(--linha); }
+.falta { display: none; }
+.sem-gl .falta { display: block; position: absolute; inset: 45% 0 auto; width: 20em; margin: auto; text-align: center; }
+.sem-gl canvas, .sem-gl .placa, .sem-gl .vistas, .sem-gl .zoom { display: none; }
+
+/* música */
+.como { max-width: 14em; color: var(--suave); }
+.disco { position: relative; width: 100%; aspect-ratio: 1; overflow: clip; }
+.disco canvas, .disco img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.disco canvas { image-rendering: pixelated; clip-path: inset(0); transition: clip-path .4s steps(12); }
+.disco img:not([src]) { display: none; }
+.disco.cor img[src] + canvas { clip-path: inset(0 0 100% 0); }
+.ficha { margin-top: 1.25em; overflow-wrap: anywhere; }
+.ficha h2 { margin-bottom: .2em; font-size: 1.5em; line-height: 1.22; font-weight: 500; letter-spacing: -.015em; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+#artista { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; } #origem { color: var(--suave); }
+.tocador { display: flex; align-items: center; gap: .3em; height: 2.4em; margin-top: .95em; }
+#tocar { width: 2.4em; height: 2.4em; margin-left: calc(6px - 1.2em); display: grid; place-items: center; color: var(--korok); }
+.barra { flex: 1; height: 1px; background: var(--linha); } .barra i { display: block; height: 3px; margin-top: -1px; background: var(--korok); transform: scaleX(0); transform-origin: 0 0; }
+.tempo { min-width: 2.9em; text-align: right; font-variant-numeric: tabular-nums; color: var(--suave); }
+.faixa { display: flex; justify-content: space-between; gap: 1em; } .faixa span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; } .faixa button { flex: none; color: var(--suave); }
+.aviso:empty { display: none; }
+.ouvir { display: flex; gap: 1.25em; margin-top: .3em; } .ouvir a { padding: .48em 0; text-decoration-color: #829d11; }
+.mudar { margin-top: 2.1em; } .mudar h3 { padding-bottom: .48em; font-size: 1em; font-weight: 400; color: var(--suave); }
+.mudar button { display: block; width: 100%; padding: .48em 0; }
+.curadoria { display: flex; gap: 1em; margin-top: 1em; color: var(--suave); }
+
+/* rota */
+.rota { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; height: max(36px, 3.7svh); display: flex; align-items: center; gap: 1.9em; padding: 0 var(--pe); pointer-events: none; }
+body:has(.painel) { position: relative; }
+.rota > * { pointer-events: auto; } .rota .outra { display: none; }
+.rota ol { flex: 0 1 auto; min-width: 0; margin-right: auto; display: flex; align-items: center; padding: 0; list-style: none; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+.rota li { flex: none; display: flex; align-items: center; } .rota li + li::before { content: ""; width: 1.2em; height: 1px; margin: 0 .4em; background: var(--linha); }
+.rota li button { padding: .6em .15em; color: var(--suave); } .rota li [aria-current] { color: var(--korok); font-weight: 500; }
+.rota > button { flex: none; height: 2.4em; }
+
+@media (hover: hover) and (pointer: fine) {
+  .sortear:not(:disabled):hover, .outra:not(:disabled):hover { background: var(--korok); color: var(--sheikah); } .sortear:not(:disabled):hover .px { transform: rotate(90deg); }
+  .linha-f:has(select):hover .valor, .decadas button:hover, #limpar:hover, .ouvir a:hover, .mudar button:not(:disabled):hover, .curadoria button:hover, .vistas button:hover, .modos > :hover, .faixa button:not(:disabled):hover, .zoom button:not(:disabled):hover, .rota li button:hover, .rota > button:not(:disabled, .outra):hover, #tocar:hover { color: var(--korok); }
+  .disco:hover img[src] + canvas { clip-path: inset(0 0 100% 0); }
+}
+@media (hover: none) { .zoom { display: none; } }
+
+@media (max-width: 860px) {
+  :root { --u: 14px; --barra: 60px; --m: 20px; --raio-l: .42; --raio-a: .42; --meio: .47; --raio: min(42vw, 22svh); }
+  body { padding-bottom: calc(var(--barra) + env(safe-area-inset-bottom)); }
+  .painel { display: flex; flex-direction: column; height: auto; min-height: 0; }
+  .menu-logo { top: 14px; width: 84px; }
+  .busca, .lado, .lado:has(.como:not([hidden])) { position: static; width: auto; transform: none; padding: 20px var(--m) 24px; }
+  .globo { position: relative; inset: auto; order: 1; height: calc(52svh + 24px); min-height: 380px; }
+  .lado { order: 2; } .busca { order: 3; }
+  .painel:has(.como:not([hidden])) .lado { display: none; }
+  .vistas { bottom: 0; } .vistas button { height: 44px; }
+  .linha-f { padding: 12px 0; } .busca h1 { max-width: 240px; margin-bottom: 12px; }
+  .regua { height: 44px; } .decadas button { padding: 14px 0; }
+  .conta { margin-top: 12px; } #limpar { padding: 12px 0 12px 12px; margin: -12px 0; }
+  .busca .sortear { display: none; }
+  .tocando { display: grid; grid-template-columns: 112px minmax(0, 1fr); column-gap: 16px; }
+  .tocando > * { grid-column: 1 / 3; } .disco { grid-column: 1; } .ficha { grid-column: 2; margin: 0; align-self: center; }
+  .tocador { height: 44px; } #tocar { width: 44px; height: 44px; margin-left: -16px; }
+  .ouvir a, .mudar button, .curadoria button, .modos > *, .faixa button { padding: 12px 0; } .faixa { align-items: center; } .mudar { margin-top: 12px; }
+  .rota { position: fixed; z-index: 4; height: calc(var(--barra) + env(safe-area-inset-bottom)); padding: 0 var(--m) env(safe-area-inset-bottom); gap: 16px; background: var(--sheikah); border-top: 1px solid #292929; pointer-events: auto; }
+  .rota .outra { display: inline-flex; height: 40px; margin: 0; padding: 0 16px 0 14px; } .rota > button { height: 44px; } .rota li button { padding: 12px 4px; }
+  .rota > button:disabled:not(.outra) { display: none; } #zerar { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .disco canvas, .regua i, .px, .zoom { transition: none !important; } }
+@view-transition { navigation: auto; } /* o globo some e as capas entram, sem corte seco */
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
